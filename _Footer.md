@@ -1,0 +1,1 @@
+This wiki is built from the repository's [README.md](https://github.com/CptNope/JAT-Shell-Scanner/blob/main/README.md) by `.github/scripts/build-wiki.py`. To change a page, edit README.md: edits made here are replaced the next time the wiki is rebuilt.
