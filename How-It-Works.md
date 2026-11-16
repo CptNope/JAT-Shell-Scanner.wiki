@@ -156,4 +156,4 @@ On multisite these live in network-wide options.
 - **Known indicators only.** Attackers can rename files and rewrite code, so "no signs" means no *known* indicators — not a guarantee.
 - **An attacker with full control of the server** could tamper with any tool running on it, including this one. The self-check against GitHub or WordPress.org makes that harder, not impossible. For certainty, have your host check from outside.
 - It looks for these two attacks specifically. It isn't a general antivirus — keep your usual security plugin or host scanner.
-- Finding texts are in English; the interface is translation-ready (`languages/jat-shell-scanner.pot`, text domain `jat-shell-scanner`).
+- Finding texts are in English. The interface is translation-ready (`languages/jat-shell-scanner.pot`, text domain `jat-shell-scanner`) and available in **Spanish**, translated by Jean Berrios ([@jeanberrios](https://profiles.wordpress.org/jeanberrios/)). The bundled translation loads on WordPress 6.8 or newer; to translate into another language, use [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/jat-shell-scanner/).
