@@ -43,6 +43,49 @@ Each finding has a **severity**:
 
 Most site owners can't update PHP themselves. When PHP needs attention, the scanner shows a box called **"Your host needs to update PHP"** with a ready-made support message that already includes your site address, PHP version and the CVE numbers. Click **Copy message** and paste it into a support ticket or live chat.
 
+If your host has already turned on **every** temporary protection below but PHP itself still isn't updated, the scanner says so at the top of the result: *"Your host has turned on the temporary protections, but PHP itself is still vulnerable. Ask them to update PHP."* The message for your host thanks them for the protections and asks for the update itself. The result stays **Vulnerable** until PHP is patched, because the protections only make attacks harder.
+
+### A summary of the whole scan for your host or developer
+
+*Suggested by [Varun Dubey](https://bsky.app/profile/vapvarun.bsky.social).*
+
+When the scan finds more than an old PHP, click **Copy summary** at the top of the scanner page, next to **Download report**. It copies a plain-language summary you can paste into a support ticket or email as it is. If the scan found signs of a break-in, the **What to do next** list also has a **Tell your host or developer** step with the same button and a **Download as text** link.
+
+| The summary includes | It leaves out |
+|---|---|
+| The result in one sentence, e.g. *"PHP is open to attack. No signs anyone got in."* | File contents |
+| Each **Critical** and **High** finding in plain words: what was found, where (a path from the site folder), what to do, and whether you've already quarantined it | Passwords and keys |
+| A count of Medium items you're reviewing | Account names, email addresses and IP addresses (replaced with *[account name]*, *[email address]*, *[IP address]*) |
+| Site address, WordPress and PHP versions, scan date, the CVE numbers and the scanner version | Low and Info findings, and anything you've ignored |
+
+From the command line: `wp jat-shell scan --format=host > summary.txt`.
+
+```text
+Security scan summary for https://example.com
+
+Result: Someone has very likely broken in.
+Your host has turned on the temporary protections, but PHP itself is still vulnerable. Ask them to update PHP.
+
+What needs attention (3 items):
+
+1. CRITICAL: Executes code straight from a web request: wp-content/uploads/2026/11/cache-img.php
+   What to do: Open the file to confirm. If it’s malicious: keep a copy as evidence, remove it, then change passwords, keys and salts.
+
+2. HIGH: PHP 8.3.10 is vulnerable to PHP2Shell (CVE-2026-109618 / CVE-2026-109619). The fix is in PHP 8.3.36.
+   What to do: Update PHP to 8.3.36 or later (or install your patched package), then fully restart PHP. Temporary php.ini protections only partly help.
+
+3. HIGH: Administrator [account name] ([email address]) was created 2026-11-24 01:26:40 UTC, after PHP2Shell attacks began.
+   What to do: Attackers create admin accounts after breaking in. If you don’t recognise this one, remove it and reset every admin password.
+
+Details
+Site: https://example.com
+WordPress: 7.1.3
+PHP: 8.3.10, PHP-FPM
+Scanned: 2026-11-24 01:26 UTC
+Checked for: PHP2Shell (CVE-2026-109618, CVE-2026-109619, CVE-2026-115560) and wp2shell (CVE-2026-63030, CVE-2026-60137)
+Scanner: JAT Shell Scanner 1.8.0 (https://wordpress.org/plugins/jat-shell-scanner/)
+```
+
 ```mermaid
 sequenceDiagram
     actor You

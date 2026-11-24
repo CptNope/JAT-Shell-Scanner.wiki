@@ -14,7 +14,7 @@
 
 ### [Install from WordPress.org](https://wordpress.org/plugins/jat-shell-scanner/) · [⬇️ Download the zip](https://github.com/CptNope/JAT-Shell-Scanner/releases/latest/download/jat-shell-scanner.zip)
 
-**Current version: 1.7.1** (November 16, 2026) · [What's new](Home#whats-new) · [Full changelog](https://github.com/CptNope/JAT-Shell-Scanner/blob/main/CHANGELOG.md) · [Wiki](https://github.com/CptNope/JAT-Shell-Scanner/wiki)
+**Current version: 1.8.0** (November 23, 2026) · [What's new](Home#whats-new) · [Full changelog](https://github.com/CptNope/JAT-Shell-Scanner/blob/main/CHANGELOG.md) · [Wiki](https://github.com/CptNope/JAT-Shell-Scanner/wiki)
 
 Free · scans only read · optional one-click fixes you can undo · self-hosted fleet dashboard · no account · nothing sent to us
 
@@ -31,6 +31,7 @@ By [Jeremy Anderson](https://jeremyanderson.tech/) · [Plugin page and docs](htt
 
 | Version | Highlights |
 |---|---|
+| **1.8.0** | **A summary to send your host.** **Copy summary** (next to **Download report**) gives a plain-language summary of the whole scan that you can paste into a support ticket as it is: the result in one sentence, each Critical and High finding with where it is and what to do, plus your site, PHP and WordPress versions, scan date and the CVE numbers. No file contents, passwords or personal data. Also `wp jat-shell scan --format=host`. And when your host has turned on every temporary protection but PHP is still unpatched, the result now says so plainly, so nobody mistakes the protections for the fix. Both suggested on Bluesky |
 | **1.7.1** | **Spanish translation** of the whole interface, by Jean Berrios ([@jeanberrios](https://profiles.wordpress.org/jeanberrios/)) |
 | **1.7.0** | **Far fewer false alarms**: files newly installed plugins keep in uploads or cache, half-unpacked updates in `wp-content/upgrade`, plugin-made must-use files and drop-ins, and security firewalls or host tools loaded before every page are recognised. Ordinary code (a method named `exec()`, saving custom CSS) no longer matches webshell signatures. New PHP2Shell honeypot indicators and wp2shell persistence indicators; a reminder for WordPress's October 28 security release |
 | **1.6.0** | Renamed **JAT Shell Scanner** on WordPress.org (by Jeremy Anderson Tech). Quarantine moves into the plugin's own folder in uploads, blocked from the web; folders are found through WordPress's functions, so moved content, plugin and theme folders are scanned correctly |

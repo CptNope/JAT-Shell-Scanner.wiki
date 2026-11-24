@@ -58,4 +58,4 @@ Safety rules:
 - Quarantined files are deleted when you uninstall the plugin, or individually from the **Quarantine** tab.
 
 > [!TIP]
-> Not comfortable doing this yourself? Your host's support team or a WordPress security service can clean the site — many for a fixed fee. Give them the **Download report (JSON)** file; it lists everything found.
+> Not comfortable doing this yourself? Your host's support team or a WordPress security service can clean the site — many for a fixed fee. Send them the summary from **Copy summary** to explain what was found, and give them the **Download report (JSON)** file; it lists everything found.

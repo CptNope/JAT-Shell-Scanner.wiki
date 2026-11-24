@@ -26,7 +26,7 @@ Everything the dashboard does is available from the command line. The command is
 | `--error-log=<path>` | The setting, then the log PHP reports | PHP error log to check for PHP2Shell traces (`.gz` works) |
 | `--skip-core` | off | Don't verify core and plugin files against wordpress.org |
 | `--min=<severity>` | `low` | Hide findings below `info`, `low`, `medium`, `high` or `critical` |
-| `--format=<format>` | `table` | `table`, `json`, `csv`, `yaml` or `summary` (one line) |
+| `--format=<format>` | `table` | `table`, `json`, `csv`, `yaml`, `summary` (one line) or `host` (the plain-language summary for your host, same as **Copy summary**) |
 | `--include-ignored` | off | Also list findings marked as ignored |
 
 > [!NOTE]
@@ -48,6 +48,7 @@ wp jat-shell scan --min=high                               # only what needs act
 wp jat-shell scan --error-log=/var/log/php-fpm/www-error.log --log=/var/log/nginx/access.log
 wp jat-shell scan --format=json > php2shell-report.json    # full report
 wp jat-shell scan --format=summary                         # VULNERABLE  https://example.com  wp 7.1.2  php 8.3.10  critical:0 high:1 medium:0
+wp jat-shell scan --format=host > summary-for-my-host.txt  # plain-language summary to send your host
 wp jat-shell scan --format=json | jq -r '.findings[] | select(.severity=="critical") | .message'
 wp jat-shell status --format=table
 wp jat-shell ignore 3f9a1c2b7d10
