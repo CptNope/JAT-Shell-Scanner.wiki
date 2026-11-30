@@ -83,7 +83,7 @@ WordPress: 7.1.3
 PHP: 8.3.10, PHP-FPM
 Scanned: 2026-11-24 01:26 UTC
 Checked for: PHP2Shell (CVE-2026-109618, CVE-2026-109619, CVE-2026-115560) and wp2shell (CVE-2026-63030, CVE-2026-60137)
-Scanner: JAT Shell Scanner 1.8.0 (https://wordpress.org/plugins/jat-shell-scanner/)
+Scanner: JAT Shell Scanner 1.8.1 (https://wordpress.org/plugins/jat-shell-scanner/)
 ```
 
 ```mermaid
